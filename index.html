@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description"
+    content="Streamflix — Your World of Premium Entertainment. Stream movies, series, documentaries and anime.">
+  <meta name="theme-color" content="#121217">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Streamflix — Premium Streaming</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Splash Screen -->
+  <div class="splash-screen" id="splash">
+    <div class="splash-rings">
+      <div class="splash-ring"></div>
+      <div class="splash-ring"></div>
+      <div class="splash-ring"></div>
+    </div>
+    <div class="splash-content">
+      <div class="splash-logo-icon"><i class="fas fa-play-circle"></i></div>
+      <div class="splash-title">STREAMFLIX</div>
+      <div class="splash-tagline">Your World of Entertainment</div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav" id="topNav">
+    <div class="nav-logo" onclick="app.navigateTo('home')" style="cursor:pointer">
+      <span class="nav-logo-icon"><i class="fas fa-play-circle"></i></span>
+      <span class="nav-logo-text">STREAMFLIX</span>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="app.navigateTo('search')">
+        <i class="fas fa-search"></i>
+      </button>
+      <button class="nav-btn">
+        <i class="fas fa-bell"></i>
+        <span class="badge-dot"></span>
+      </button>
+      <div class="nav-avatar" onclick="app.navigateTo('profile')">
+        <i class="fas fa-user"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- App Container -->
+  <div id="app">
+    <!-- Home Screen -->
+    <div class="screen active" id="screen-home"></div>
+
+    <!-- Search Screen -->
+    <div class="screen" id="screen-search"></div>
+
+    <!-- My List Screen -->
+    <div class="screen" id="screen-mylist"></div>
+
+    <!-- Profile Screen -->
+    <div class="screen" id="screen-profile"></div>
+
+    <!-- Detail Screen (overlay) -->
+    <div class="screen" id="screen-detail"></div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-item active" data-screen="home">
+      <i class="fas fa-house"></i>
+      <span>Home</span>
+    </div>
+    <div class="bottom-nav-item" data-screen="search">
+      <i class="fas fa-search"></i>
+      <span>Search</span>
+    </div>
+    <div class="bottom-nav-item" data-screen="mylist">
+      <i class="fas fa-heart"></i>
+      <span>My List</span>
+    </div>
+    <div class="bottom-nav-item" data-screen="profile">
+      <i class="fas fa-user"></i>
+      <span>Profile</span>
+    </div>
+  </nav>
+
+  <!-- Video Player (Full Screen Overlay) -->
+  <div class="player-screen" id="playerScreen">
+    <div class="player-video-area" onclick="app.togglePlayerControls()">
+      <div class="player-video-bg" id="playerBg">
+        <i class="fas fa-crown player-video-icon" id="playerIcon"></i>
+      </div>
+
+      <!-- Buffering -->
+      <div class="player-buffering" id="playerBuffering">
+        <div class="player-spinner"></div>
+      </div>
+
+      <!-- Controls -->
+      <div class="player-controls" id="playerControls" onclick="event.stopPropagation()">
+        <!-- Top -->
+        <div class="player-top-bar">
+          <div class="player-close-btn" onclick="app.closePlayer()">
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="player-title-area">
+            <div class="player-title" id="playerTitle">Title</div>
+            <div class="player-episode-info" id="playerEpisodeInfo"></div>
+          </div>
+          <div class="player-settings-btn">
+            <i class="fas fa-ellipsis"></i>
+          </div>
+        </div>
+
+        <!-- Center -->
+        <div class="player-center-controls">
+          <div class="player-skip-btn" onclick="app.seekBackward()">
+            <i class="fas fa-rotate-left"></i>
+          </div>
+          <div class="player-play-btn" onclick="app.togglePlayPause()">
+            <i class="fas fa-play" id="playPauseIcon"></i>
+          </div>
+          <div class="player-skip-btn" onclick="app.seekForward()">
+            <i class="fas fa-rotate-right"></i>
+          </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="player-bottom-controls">
+          <div class="player-seek-bar" id="seekBar" onclick="app.onSeekBarClick(event)">
+            <div class="player-seek-buffer" id="seekBuffer" style="width:15%"></div>
+            <div class="player-seek-progress" id="seekProgress" style="width:0%"></div>
+            <div class="player-seek-thumb" id="seekThumb" style="left:0%"></div>
+          </div>
+          <div class="player-time-row">
+            <span class="player-time" id="currentTime">0:00</span>
+            <span class="player-time" id="remainingTime">-2:00</span>
+          </div>
+          <div class="player-action-row">
+            <div class="player-action-btn"><i class="fas fa-volume-high"></i></div>
+            <div class="player-action-btn"><i class="fas fa-list"></i> <span>Episodes</span></div>
+            <div class="player-action-btn"><i class="fas fa-forward"></i> <span>Next</span></div>
+            <div class="player-action-btn"><i class="fas fa-expand"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
